@@ -459,6 +459,13 @@ export async function aidMacroFactory(actor) {
     const name = `Aid (${picked.label})`;
     const command = `game.activemacros.aid(actor, ${JSON.stringify(picked.slug)});`;
 
+    const existingMacro = game.macros.find((macro) => macro.name === name && macro.author?.id === game.user.id);
+    if (existingMacro) {
+        await existingMacro.update({ type: "script", command });
+        ui.notifications.info(`Updated macro "${name}"`);
+        return;
+    }
+
     await Macro.create({
         name,
         type: "script",
