@@ -455,6 +455,18 @@ export async function aidMacroFactory(actor) {
         rejectClose: false,
     });
     if (!picked?.slug) return;
+
+    const name = `Aid (${picked.label})`;
+    const command = `game.activemacros.aid(actor, ${JSON.stringify(picked.slug)});`;
+
+    await Macro.create({
+        name,
+        type: "script",
+        scope: "global",
+        command,
+        img: "icons/svg/dice-target.svg"
+    });
+    ui.notifications.info(`Created macro "${name}" in the Macro Directory`);
 }
 
 export async function shapeshifting(token) {
