@@ -5,7 +5,7 @@
   "img": "icons/magic/holy/prayer-hands-glowing-yellow-white.webp",
   "name": "Aid Macro Factory",
   "ownership": {
-    "default": 1
+    "default": 2
   },
   "scope": "global",
   "type": "script",
