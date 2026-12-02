@@ -256,7 +256,7 @@ export async function scareToDeath(actor) {
     }
 }
 
-export async function aid(actor) {
+export async function aid(actor, skillId) {
     let prefix = game.system.id === "pf2e"
         ? `${moduleName}.effects`
         : `${moduleName}.effects-sf2e`;
@@ -266,6 +266,7 @@ export async function aid(actor) {
         `Compendium.${prefix}.Item.FNg7DnPqAJUHa7M3`,//+2
         `Compendium.${prefix}.Item.I2ybp2bragN3affJ`,//+3
         `Compendium.${prefix}.Item.YflHqtJFA40JQULG`,//+4
+        skillId,
     )
 }
 
@@ -308,7 +309,7 @@ export async function aidBase(actor, criticalFailure, success, criticalSuccess, 
     `
 
     const {id, isSkill, isSpellCast, dc} = await foundry.applications.api.DialogV2.wait({
-        window: {title: "Aid"},
+        window: {title: skill ? `Aid (${skill.label})` : "Aid"},
         content: `
             ${actionHtml}
             <p ${styles}>
@@ -322,7 +323,7 @@ export async function aidBase(actor, criticalFailure, success, criticalSuccess, 
                 return {
                     id: skill ? skillId : readDialogValue(form, "#actions"),
                     isSkill: skill ? true : readDialogSelectedDataset(form, "#actions", "skill") === "true",
-                    isSpellCast: readDialogSelectedDataset(form, "#actions", "spellcast") === "true",
+                    isSpellCast: skill ? false : readDialogSelectedDataset(form, "#actions", "spellcast") === "true",
                     dc: parseInt(readDialogValue(form, ".dc")) ?? defDC
                 }
 
