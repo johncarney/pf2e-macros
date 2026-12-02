@@ -269,19 +269,26 @@ export async function aid(actor) {
     )
 }
 
-export async function aidBase(actor, criticalFailure, success, criticalSuccess, criticalSuccessMaster, criticalSuccessLegendary) {
+export async function aidBase(actor, criticalFailure, success, criticalSuccess, criticalSuccessMaster, criticalSuccessLegendary, skillId) {
     if (game.user.targets.size === 0) {
         ui.notifications.info(`Need to select target to apply Aid effect`);
         return;
     }
     let target = game.user.targets.first().actor;
 
+    let skill = skillId ? actor.getStatistic(skillId) : null;
+    if (skillId && !skill) {
+        let skillName = skillId.replaceAll("-", " ").titleCase();
+        ui.notifications.warn(`${actor.name} does not have ${skillName}`);
+        return;
+    }
+
     let defDC = defDCMap[game.settings.get(moduleName, "defAidDC")];
     let styles = `style="display: flex; align-items: center; justify-content: space-between;"`
-    let weapons = actor.system.actions.filter(h => h.ready);
-    let spellCast = actor.spellcasting.contents.filter(a => a.id !== "rituals");
+    let weapons = skill ? [] : actor.system.actions.filter(h => h.ready);
+    let spellCast = skill ? [] : actor.spellcasting.contents.filter(a => a.id !== "rituals");
 
-    let skillsHtml = `<option value="perception" data-skill='true'>${game.i18n.localize("PF2E.PerceptionLabel")}</option>` + Object.values(_token.actor.skills).map(s => {
+    let skillsHtml = skill ? "" : `<option value="perception" data-skill='true'>${game.i18n.localize("PF2E.PerceptionLabel")}</option>` + Object.values(_token.actor.skills).map(s => {
         return `<option value="${s.slug}" data-skill='true'>${s.label}</option>`
     });
     let weaponsHtml = weapons.map(s => {
@@ -291,15 +298,19 @@ export async function aidBase(actor, criticalFailure, success, criticalSuccess, 
         return `<option value="${s.id}" data-skill='false' data-spellcast='true'>${s.name}</option>`
     });
 
+    let actionHtml = skill ? "" : `
+        <p ${styles}>
+            <strong>Skill or Attack</strong>
+            <select id="actions">
+                ${game.settings.get(moduleName, "aidWeaponTop") ? weaponsHtml + skillsHtml + spellcastHtml : skillsHtml + weaponsHtml + spellcastHtml}
+            </select>
+        </p>
+    `
+
     const {id, isSkill, isSpellCast, dc} = await foundry.applications.api.DialogV2.wait({
         window: {title: "Aid"},
         content: `
-            <p ${styles}>
-                <strong>Skill or Attack</strong>
-                <select id="actions">
-                    ${game.settings.get(moduleName, "aidWeaponTop") ? weaponsHtml + skillsHtml + spellcastHtml : skillsHtml + weaponsHtml + spellcastHtml}
-                </select>
-            </p>
+            ${actionHtml}
             <p ${styles}>
                 <strong>DC</strong>
                 <input class='dc' type="number" value='${defDC}' min="0" style="width: 5ch;">
@@ -309,8 +320,8 @@ export async function aidBase(actor, criticalFailure, success, criticalSuccess, 
             action: "ok", label: "Use", icon: "<i class='fa-solid fa-hand-fist'></i>",
             callback: (event, button, form) => {
                 return {
-                    id: readDialogValue(form, "#actions"),
-                    isSkill: readDialogSelectedDataset(form, "#actions", "skill") === "true",
+                    id: skill ? skillId : readDialogValue(form, "#actions"),
+                    isSkill: skill ? true : readDialogSelectedDataset(form, "#actions", "skill") === "true",
                     isSpellCast: readDialogSelectedDataset(form, "#actions", "spellcast") === "true",
                     dc: parseInt(readDialogValue(form, ".dc")) ?? defDC
                 }
