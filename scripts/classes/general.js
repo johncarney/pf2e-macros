@@ -415,6 +415,48 @@ export async function aidBase(actor, criticalFailure, success, criticalSuccess, 
     }
 }
 
+export async function aidMacroFactory(actor) {
+    const choices = [
+        { slug: "perception", label: game.i18n.localize("PF2E.PerceptionLabel") },
+        ...Object.entries(CONFIG.PF2E.skills).map(([slug, data]) => ({ slug, label: game.i18n.localize(data.label) }))
+    ].sort((a, b) => a.label.localeCompare(b.label));
+    const lores = Object.values(actor?.skills ?? {})
+        .filter((skill) => skill.lore)
+        .map((skill) => ({ slug: skill.slug, label: skill.label }));
+
+    const { escapeHTML } = foundry.utils;
+    const option = ({ slug, label }) => `<option value="${slug}" data-label="${escapeHTML(label)}">${escapeHTML(label)}</option>`;
+    const rowStyle = `style="display: flex; align-items: center; justify-content: space-between; gap: 1em;"`;
+    const loresHtml = lores.length ? `<optgroup label="Lores">${lores.map(option).join("")}</optgroup>` : "";
+    const picked = await foundry.applications.api.DialogV2.wait({
+        window: { title: "Aid Macro Factory" },
+        content: `
+            <p ${rowStyle}>
+                <strong>Skill</strong>
+                <select name="skill">
+                    <optgroup label="Skills">${choices.map(option).join("")}</optgroup>
+                    ${loresHtml}
+                </select>
+            </p>
+        `,
+        buttons: [{
+            action: "ok",
+            label: "Create Macro", icon: "<i class='fa-solid fa-wand-magic-sparkles'></i>",
+            default: true,
+            callback: (event, button, form) => {
+                const slug = readDialogValue(form, "select[name=skill]");
+                const label = readDialogSelectedDataset(form, "select[name=skill]", "label");
+                return { slug, label };
+            },
+        }, {
+            action: "cancel",
+            label: "Cancel", icon: "<i class='fa-solid fa-ban'></i>",
+        }],
+        rejectClose: false,
+    });
+    if (!picked?.slug) return;
+}
+
 export async function shapeshifting(token) {
     if (!token) {
         ui.notifications.info(`Select your token before using this macro`);
