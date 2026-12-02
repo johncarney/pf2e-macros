@@ -415,7 +415,7 @@ export async function aidBase(actor, criticalFailure, success, criticalSuccess, 
     }
 }
 
-export async function aidMacroFactory(actor) {
+export async function createAidMacro(actor) {
     const choices = [
         { slug: "perception", label: game.i18n.localize("PF2E.PerceptionLabel") },
         ...Object.entries(CONFIG.PF2E.skills).map(([slug, data]) => ({ slug, label: game.i18n.localize(data.label) }))
@@ -429,7 +429,7 @@ export async function aidMacroFactory(actor) {
     const rowStyle = `style="display: flex; align-items: center; justify-content: space-between; gap: 1em;"`;
     const loresHtml = lores.length ? `<optgroup label="Lores">${lores.map(option).join("")}</optgroup>` : "";
     const picked = await foundry.applications.api.DialogV2.wait({
-        window: { title: "Aid Macro Factory" },
+        window: { title: "Create Aid Macro" },
         content: `
             <p ${rowStyle}>
                 <strong>Skill</strong>

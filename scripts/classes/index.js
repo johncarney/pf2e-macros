@@ -17,7 +17,7 @@ import {huntedShot, rangerLink, twinTakedown} from "./ranger.js";
 import {accidentalShot} from "./sharpshooter.js";
 import {rootToLife} from "./thaumaturge.js";
 import {
-    aid, aidBase, aidMacroFactory,
+    aid, aidBase, createAidMacro,
     counteract,
     doffPartyArmor,
     effectConditionInfo,
@@ -69,7 +69,7 @@ export function initMacros() {
         "scareToDeath": scareToDeath,
         "aid": aid,
         "aidBase": aidBase,
-        "aidMacroFactory": aidMacroFactory,
+        "createAidMacro": createAidMacro,
         "explorationActivity": explorationActivity,
         "shapeshifting": shapeshifting,
         "doffPartyArmor": doffPartyArmor,

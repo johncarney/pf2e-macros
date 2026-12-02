@@ -1,9 +1,9 @@
 {
   "_id": "b80U6igTw0XO1q4b",
   "author": "E9zWf1a6ounUt7Ro",
-  "command": "game.activemacros.aidMacroFactory(actor);",
+  "command": "game.activemacros.createAidMacro(actor);",
   "img": "icons/magic/holy/prayer-hands-glowing-yellow-white.webp",
-  "name": "Aid Macro Factory",
+  "name": "Create Aid Macro",
   "ownership": {
     "default": 2
   },
