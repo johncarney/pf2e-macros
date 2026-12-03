@@ -34,8 +34,8 @@
 ## Create Aid Macro usage
 
 This macro allows players to create their own skill-specific Aid macros for
-commonly used aid actions. It is not intended to be used by GMs, though GMs
-should import the macro for easier access by players.
+commonly used aid actions. GMs should import the macro for easier access by
+players.
 
 ### Set up by GMs
 
