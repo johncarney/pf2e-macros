@@ -1,4 +1,11 @@
-import {defDCMap, moduleName, OFF_GUARD_TARGET_EFF} from "../const.js";
+import {
+    defDCMap,
+    moduleName,
+    OFF_GUARD_TARGET_EFF,
+    AID_MACRO_ICONS,
+    AID_MACRO_LORE_ICON,
+    AID_MACRO_DEFAULT_ICON
+} from "../const.js";
 import {
     actorFeat,
     addItemToActor,
@@ -458,10 +465,14 @@ export async function createAidMacro(actor) {
 
     const name = `Aid (${picked.label})`;
     const command = `game.activemacros.aid(actor, ${JSON.stringify(picked.slug)});`;
+    const img = AID_MACRO_ICONS[picked.slug] ?? (lores.some((lore) => lore.slug === picked.slug)
+        ? AID_MACRO_LORE_ICON
+        : AID_MACRO_DEFAULT_ICON
+    );
 
     const existingMacro = game.macros.find((macro) => macro.name === name && macro.author?.id === game.user.id);
     if (existingMacro) {
-        await existingMacro.update({ type: "script", command });
+        await existingMacro.update({ type: "script", command, img });
         ui.notifications.info(`Updated macro "${name}"`);
         return;
     }
@@ -471,7 +482,7 @@ export async function createAidMacro(actor) {
         type: "script",
         scope: "global",
         command,
-        img: "icons/svg/dice-target.svg"
+        img
     });
     ui.notifications.info(`Created macro "${name}" in the Macro Directory`);
 }
