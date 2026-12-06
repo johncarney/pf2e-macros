@@ -43,6 +43,10 @@ players.
 2. Click the **Create Aid Macro** macro and click on the import icon at the
    top right of the dialog.
 
+GMs can create their own Aid macros, but might like to drag them into a
+separate folder in their **Macros** sidebar to distinguish them from
+player-created macros.
+
 ### Usage by players
 
 1. Open the **Macros** tab in the sidebar and click on **Create Aid Macro**.
