@@ -118,7 +118,7 @@ const AID_MACRO_ICONS = {
     crafting: "icons/skills/trades/smithing-anvil-silver-red.webp",
     deception: "icons/magic/control/mouth-smile-deception-purple.webp",
     diplomacy: "icons/skills/social/handshake.webp",
-    intimidation: "icons/skills/melee/unarmed-punch-fist-yellow-red.webp",
+    intimidation: "icons/skills/melee/unarmed-punch-fist-white.webp",
     medicine: "icons/skills/wounds/injury-stitched-flesh-red.webp",
     nature: "icons/magic/nature/tree-roots-glow-yellow.webp",
     occultism: "icons/magic/symbols/rune-sigil-black-pink.webp",
